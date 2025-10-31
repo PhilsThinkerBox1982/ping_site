@@ -11,7 +11,7 @@ if [ -z "$SITE" ]; then
   exit 1
 fi
 
-echo "📡 Pinging $SITE..."
+echo "Pinging $SITE..."
 
 # Run ping and capture output
 PING_OUTPUT=$(ping -c 4 "$SITE")
@@ -21,12 +21,12 @@ echo "$PING_OUTPUT"
 
 # Extract and display packet statistics
 PACKETS_LINE=$(echo "$PING_OUTPUT" | grep -i "packets transmitted")
-echo -e "\n📊 Packet Stats:"
+echo -e "\n Packet Stats:"
 echo "$PACKETS_LINE"
 
 # Check if ping was successful
 if echo "$PACKETS_LINE" | grep -q "0 received"; then
-  echo "❌ $SITE is not reachable."
+  echo " $SITE is not reachable."
 else
-  echo "✅ $SITE is reachable."
+  echo " $SITE is reachable."
 fi
